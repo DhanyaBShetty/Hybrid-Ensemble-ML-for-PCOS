@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import "./UltrasoundAnalysis.css";
 
-const API_URL = "http://127.0.0.1:8000/api/predict-image";
+const API_URL = "https://hybrid-ensemble-ml-for-pcos.onrender.com/api/predict-image";
 
 const workflowStages = [
   {
