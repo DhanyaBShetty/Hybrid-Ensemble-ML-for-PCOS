@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Frontend
+node_modules/
+dist/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep only active PCOS model artifacts in Git
+pcos_model_artifacts/*
+!pcos_model_artifacts/pipeline1/
+!pcos_model_artifacts/scaler_quantum.joblib
+!pcos_model_artifacts/ovarian_validator_improved.keras
+!pcos_model_artifacts/ensemble_rebuilt_local/
+
+# Pipeline 1 active artifacts
+pcos_model_artifacts/pipeline1/*
+!pcos_model_artifacts/pipeline1/final_features.joblib
+!pcos_model_artifacts/pipeline1/scaler.joblib
+!pcos_model_artifacts/pipeline1/recovered_local/
+
+pcos_model_artifacts/pipeline1/recovered_local/*
+!pcos_model_artifacts/pipeline1/recovered_local/meta_des.joblib
+!pcos_model_artifacts/pipeline1/recovered_local/knora_e.joblib
+!pcos_model_artifacts/pipeline1/recovered_local/knora_u.joblib
+
+# Pipeline 2 active artifact
+pcos_model_artifacts/ensemble_rebuilt_local/*
+!pcos_model_artifacts/ensemble_rebuilt_local/meta_des_rebuilt.joblib
+
+# Local verification and testing files
+pcos-ai-backend/verification/
+
+# Old backend backups
+pcos-ai-backend/main_before_pipeline1_integration.py
+pcos-ai-backend/main_before_pipeline1_router.py
+pcos-ai-backend/main_pipeline2_backup.py

@@ -1,0 +1,828 @@
+/* =========================================
+   AETHER RESEARCH — RESEARCH PAGE
+   ========================================= */
+
+.research-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 32px clamp(18px, 3vw, 48px) 40px;
+  color: #302a43;
+  box-sizing: border-box;
+}
+
+.research-page *,
+.research-page *::before,
+.research-page *::after {
+  box-sizing: border-box;
+}
+
+.research-header {
+  margin-bottom: 27px;
+}
+
+.research-eyebrow {
+  margin: 0 0 8px;
+  color: #8b72d7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.research-header h1 {
+  font: 800 clamp(27px, 3vw, 36px) 'Manrope', sans-serif;
+  letter-spacing: -1.3px;
+  margin: 9px 0;
+}
+
+.research-header h1 span {
+  color: #9575ed;
+}
+
+.research-header > p:last-child {
+  max-width: 900px;
+  color: #898399;
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 8px;
+}
+
+.research-hero {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #e8e0ff;
+  border-radius: 19px;
+  background: linear-gradient(115deg, #eee8ff, #e5eaff);
+  margin-bottom: 22px;
+}
+
+.research-tag {
+  display: inline-block;
+  color: #7859d6;
+  background: #ffffffa8;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.research-hero h2 {
+  max-width: 950px;
+  font: 800 clamp(21px, 2.5vw, 30px) 'Manrope', sans-serif;
+  line-height: 1.4;
+  margin: 18px 0 12px;
+}
+
+.research-hero > p {
+  max-width: 1000px;
+  color: #726b8d;
+  font-size: 12px;
+  line-height: 1.95;
+}
+
+.research-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.research-facts div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px;
+  border: 1px solid #ffffffa8;
+  background: #ffffff7a;
+  border-radius: 12px;
+}
+
+.research-facts strong {
+  font: 800 23px 'Manrope', sans-serif;
+  color: #674db5;
+}
+
+.research-facts span {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #807791;
+}
+
+.research-section {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #eeeaf5;
+  border-radius: 15px;
+  padding: clamp(20px, 2.4vw, 30px);
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px #30205204;
+  overflow-wrap: anywhere;
+}
+
+.research-section h2 {
+  font: 700 clamp(16px, 1.5vw, 19px) 'Manrope', sans-serif;
+  line-height: 1.5;
+  margin: 0 0 15px;
+  color: #352b54;
+}
+
+.research-section h3 {
+  font: 700 14px 'Manrope', sans-serif;
+  color: #59458f;
+  margin: 22px 0 10px;
+}
+
+.research-section > p,
+.research-section li {
+  color: #79738b;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.research-section > p {
+  margin: 0 0 13px;
+}
+
+.research-section strong {
+  color: #57458b;
+}
+
+.research-section ul,
+.research-section ol {
+  padding-left: 23px;
+  margin: 8px 0 16px;
+}
+
+.research-section li {
+  padding-left: 4px;
+  margin-bottom: 9px;
+}
+
+.research-section li::marker {
+  color: #8b72d7;
+  font-weight: 700;
+}
+
+.research-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid #eeeaf5;
+  border-radius: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.research-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+  background: #fff;
+}
+
+.research-table th {
+  color: #6f56bf;
+  background: #f3efff;
+  font-weight: 700;
+  white-space: normal;
+}
+
+.research-table th,
+.research-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid #eeeaf5;
+  line-height: 1.65;
+  vertical-align: top;
+}
+
+.research-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.research-table tbody tr:nth-child(even) {
+  background: #fcfbff;
+}
+
+.research-table td {
+  color: #777087;
+}
+
+.research-table th:last-child,
+.research-table td:last-child {
+  text-align: right;
+}
+
+.research-note {
+  padding: 12px 14px !important;
+  border-left: 3px solid #ad97ed;
+  background: #faf8ff;
+  border-radius: 0 8px 8px 0;
+  color: #756b8c !important;
+  font-size: 11px !important;
+  line-height: 1.85 !important;
+  margin: 14px 0 !important;
+}
+
+.equation-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px;
+  margin: 18px 0;
+  background: #f8f5ff;
+  border: 1px solid #e9e1ff;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.equation-panel span {
+  color: #888099;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.equation-panel strong {
+  color: #7254c8;
+  font: 700 14px 'Manrope', sans-serif;
+  line-height: 1.6;
+}
+
+.flowchart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+
+.flowchart-toolbar span {
+  font-size: 9px;
+  color: #8b72d7;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.flowchart-toolbar button {
+  border: 1px solid #e6def6;
+  background: #f6f2ff;
+  color: #7659c7;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.flowchart-toolbar button:hover {
+  background: #ece5ff;
+  border-color: #cfc0f4;
+}
+
+.flowchart-toolbar button:focus-visible {
+  outline: 2px solid #8b72d7;
+  outline-offset: 3px;
+}
+
+.research-flowchart {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: auto;
+  max-height: 850px;
+  padding: 20px;
+  border: 1px solid #eee8fa;
+  border-radius: 12px;
+  background: #fcfbff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.research-flowchart svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+}
+
+.research-flowchart .nodeLabel,
+.research-flowchart .edgeLabel {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 20px 0;
+}
+
+.architecture-grid article {
+  min-width: 0;
+  border: 1px solid #eee8fa;
+  background: #fcfbff;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.architecture-grid article > span {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8062d4;
+  background: #eee8ff;
+  padding: 7px 9px;
+  border-radius: 7px;
+}
+
+.architecture-grid h3 {
+  font: 700 13px 'Manrope', sans-serif;
+  margin: 13px 0 7px;
+  line-height: 1.6;
+}
+
+.architecture-grid p {
+  font-size: 11px;
+  color: #898399;
+  line-height: 1.85;
+  margin: 0;
+}
+
+.research-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 2px;
+  color: #9991aa;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.research-footer strong {
+  color: #7859d6;
+}
+
+/* Keep older analysis-related styles intact if another component uses them. */
+.analyze-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #303b69;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.analyze-button:hover {
+  opacity: 0.9;
+}
+
+.analyze-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.analysis-progress {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prediction-result {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #dfe3ee;
+  border-radius: 14px;
+  background: #f8f9fc;
+}
+
+.prediction-result h2 {
+  margin: 8px 0 22px;
+  font-size: 1.2rem;
+}
+
+.prediction-result h2 span {
+  color: #303b69;
+}
+
+.probability-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 8px;
+  font-size: 0.92rem;
+}
+
+.probability-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e5e8f0;
+}
+
+.probability-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #5969a8;
+  transition: width 0.3s ease;
+}
+
+.non-pcos-fill {
+  background: #6b9c86;
+}
+
+.features-count,
+.research-disclaimer {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.features-count {
+  margin-top: 18px;
+}
+
+.research-disclaimer {
+  margin-top: 10px;
+  color: #7b4a28;
+}
+
+.workflow-complete {
+  color: #27845b;
+  font-weight: 700;
+}
+
+.workflow-active {
+  color: #5969a8;
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .research-page {
+    padding: 26px 22px 34px;
+  }
+
+  .research-section {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 850px) {
+  .research-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .research-section {
+    padding: 19px;
+  }
+
+  .research-flowchart {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .research-page {
+    padding: 20px 12px 28px;
+  }
+
+  .research-hero {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .research-section {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .architecture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .research-footer {
+    flex-direction: column;
+  }
+
+  .research-table {
+    min-width: 560px;
+  }
+
+  .research-flowchart {
+    padding: 8px;
+  }
+
+  .equation-panel {
+    padding: 17px 12px;
+  }
+
+  .equation-panel strong {
+    font-size: 12px;
+  }
+
+  .flowchart-toolbar {
+    align-items: flex-start;
+  }
+
+  .prediction-result {
+    padding: 15px;
+  }
+
+  .prediction-result h2 {
+    font-size: 1.05rem;
+  }
+}
+
+/* =========================================
+   RESEARCH PAGE — EXTRA EXTRA LARGE FONTS
+   ========================================= */
+
+/* Main heading */
+.research-eyebrow {
+  font-size: 17px !important;
+  letter-spacing: 2px !important;
+}
+
+.research-header h1 {
+  font-size: clamp(44px, 4vw, 56px) !important;
+  line-height: 1.3 !important;
+}
+
+.research-header > p:last-child {
+  font-size: 21px !important;
+  line-height: 1.9 !important;
+}
+
+/* Hero section */
+.research-tag {
+  font-size: 17px !important;
+  padding: 11px 16px !important;
+}
+
+.research-hero h2 {
+  font-size: clamp(36px, 3.2vw, 46px) !important;
+  line-height: 1.45 !important;
+}
+
+.research-hero > p {
+  font-size: 21px !important;
+  line-height: 2 !important;
+}
+
+/* Research facts */
+.research-facts {
+  gap: 18px !important;
+}
+
+.research-facts div {
+  padding: 22px !important;
+  gap: 10px !important;
+}
+
+.research-facts strong {
+  font-size: 39px !important;
+}
+
+.research-facts span {
+  font-size: 19px !important;
+  line-height: 1.8 !important;
+}
+
+/* Research sections */
+.research-section {
+  padding: 34px !important;
+}
+
+.research-section h2 {
+  font-size: 32px !important;
+  line-height: 1.5 !important;
+  margin-bottom: 20px !important;
+}
+
+.research-section h3 {
+  font-size: 25px !important;
+  line-height: 1.5 !important;
+  margin-top: 28px !important;
+}
+
+.research-section > p,
+.research-section li {
+  font-size: 21px !important;
+  line-height: 2 !important;
+}
+
+.research-section > p {
+  margin-bottom: 18px !important;
+}
+
+.research-section li {
+  margin-bottom: 15px !important;
+}
+
+.research-section ul,
+.research-section ol {
+  padding-left: 32px !important;
+}
+
+/* Research tables */
+.research-table {
+  font-size: 19px !important;
+  min-width: 600px !important;
+}
+
+.research-table th,
+.research-table td {
+  padding: 20px 22px !important;
+  line-height: 1.8 !important;
+}
+
+/* Research notes */
+.research-note {
+  font-size: 19px !important;
+  line-height: 1.9 !important;
+  padding: 20px 22px !important;
+}
+
+/* Equations */
+.equation-panel {
+  padding: 34px !important;
+  gap: 16px !important;
+}
+
+.equation-panel span {
+  font-size: 19px !important;
+}
+
+.equation-panel strong {
+  font-size: 24px !important;
+  line-height: 1.7 !important;
+}
+
+/* Flowchart controls */
+.flowchart-toolbar span {
+  font-size: 17px !important;
+}
+
+.flowchart-toolbar button {
+  font-size: 19px !important;
+  padding: 14px 20px !important;
+}
+
+/* Flowchart labels */
+.research-flowchart .nodeLabel,
+.research-flowchart .edgeLabel {
+  font-size: 19px !important;
+}
+
+/* Architecture cards */
+.architecture-grid {
+  gap: 18px !important;
+}
+
+.architecture-grid article {
+  padding: 28px !important;
+}
+
+.architecture-grid article > span {
+  font-size: 17px !important;
+  padding: 9px 12px !important;
+}
+
+.architecture-grid h3 {
+  font-size: 24px !important;
+  line-height: 1.6 !important;
+}
+
+.architecture-grid p {
+  font-size: 19px !important;
+  line-height: 1.9 !important;
+}
+
+/* Footer */
+.research-footer {
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+}
+
+/* Analysis section */
+.analyze-button {
+  font-size: 21px !important;
+  padding: 18px 24px !important;
+}
+
+.analysis-progress {
+  font-size: 19px !important;
+}
+
+.prediction-result {
+  padding: 28px !important;
+}
+
+.prediction-result h2 {
+  font-size: 30px !important;
+}
+
+.probability-row {
+  font-size: 20px !important;
+}
+
+.probability-track {
+  height: 13px !important;
+}
+
+.features-count,
+.research-disclaimer {
+  font-size: 19px !important;
+  line-height: 1.8 !important;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .research-header h1 {
+    font-size: 40px !important;
+  }
+
+  .research-section h2 {
+    font-size: 28px !important;
+  }
+
+  .research-section > p,
+  .research-section li {
+    font-size: 19px !important;
+  }
+
+  .research-hero h2 {
+    font-size: 32px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .research-header h1 {
+    font-size: 34px !important;
+  }
+
+  .research-header > p:last-child,
+  .research-hero > p {
+    font-size: 18px !important;
+  }
+
+  .research-hero h2 {
+    font-size: 29px !important;
+  }
+
+  .research-facts strong {
+    font-size: 32px !important;
+  }
+
+  .research-facts span {
+    font-size: 17px !important;
+  }
+
+  .research-section {
+    padding: 22px !important;
+  }
+
+  .research-section h2 {
+    font-size: 25px !important;
+  }
+
+  .research-section h3 {
+    font-size: 21px !important;
+  }
+
+  .research-section > p,
+  .research-section li {
+    font-size: 17px !important;
+  }
+
+  .research-table {
+    font-size: 16px !important;
+  }
+
+  .architecture-grid h3 {
+    font-size: 21px !important;
+  }
+
+  .architecture-grid p {
+    font-size: 17px !important;
+  }
+
+  .equation-panel strong {
+    font-size: 19px !important;
+  }
+
+  .prediction-result h2 {
+    font-size: 25px !important;
+  }
+}

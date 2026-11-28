@@ -1,0 +1,281 @@
+# ============================================================
+# STAGE 2 — FINAL PREPROCESSING FUNCTION
+# ============================================================
+
+clahe = cv2.createCLAHE(
+    clipLimit=2.0,
+    tileGridSize=(8, 8)
+)
+
+
+def preprocess_image(image_path):
+
+    # --------------------------------------------------------
+    # 1. READ IMAGE
+    # --------------------------------------------------------
+
+    image = cv2.imread(
+        image_path,
+        cv2.IMREAD_GRAYSCALE
+    )
+
+    if image is None:
+        raise ValueError(
+            f"Could not read image: {image_path}"
+        )
+
+    # --------------------------------------------------------
+    # 2. RESIZE
+    # --------------------------------------------------------
+
+    gray = cv2.resize(
+        image,
+        (224, 224)
+    )
+
+    # --------------------------------------------------------
+    # 3. CLAHE
+    # --------------------------------------------------------
+
+    clahe_img = clahe.apply(
+        gray
+    )
+
+    # --------------------------------------------------------
+    # 4. ADAPTIVE THRESHOLD
+    # --------------------------------------------------------
+
+    threshold_img = cv2.adaptiveThreshold(
+        clahe_img,
+        255,
+        cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+        cv2.THRESH_BINARY,
+        11,
+        2
+    )
+
+    # --------------------------------------------------------
+    # 5. HORIZONTAL FLIP
+    # Apply to BOTH CLAHE and threshold images
+    # --------------------------------------------------------
+
+    flipped_clahe = cv2.flip(
+        clahe_img,
+        1
+    )
+
+    flipped_threshold = cv2.flip(
+        threshold_img,
+        1
+    )
+
+    # --------------------------------------------------------
+    # 6. ROTATION +10°
+    # Apply to BOTH images
+    # --------------------------------------------------------
+
+    h, w = flipped_clahe.shape
+
+    center = (
+        w // 2,
+        h // 2
+    )
+
+    rotation_matrix = cv2.getRotationMatrix2D(
+        center,
+        10,
+        1.0
+    )
+
+    rotated_clahe = cv2.warpAffine(
+        flipped_clahe,
+        rotation_matrix,
+        (w, h),
+        borderMode=cv2.BORDER_REFLECT
+    )
+
+    rotated_threshold = cv2.warpAffine(
+        flipped_threshold,
+        rotation_matrix,
+        (w, h),
+        borderMode=cv2.BORDER_REFLECT
+    )
+
+    # --------------------------------------------------------
+    # RETURN ALL IMPORTANT STAGES
+    # --------------------------------------------------------
+
+    return {
+        "gray": gray,
+        "clahe": clahe_img,
+        "threshold": threshold_img,
+        "flipped_clahe": flipped_clahe,
+        "flipped_threshold": flipped_threshold,
+        "rotated_clahe": rotated_clahe,
+        "rotated_threshold": rotated_threshold
+    }
+
+
+print("Preprocessing function created successfully.") 
+
+# ============================================================
+# PIPELINE 1 — DISEASE FEATURE EXTRACTION
+# ============================================================
+
+from skimage.feature import graycomatrix, graycoprops
+from scipy.stats import skew, kurtosis
+
+def extract_disease_features(image_path):
+
+    preprocessed = preprocess_image(image_path)
+
+    # Final preprocessed images
+    feature_image = preprocessed["rotated_clahe"]
+    feature_threshold = preprocessed["rotated_threshold"]
+
+    features = {}
+
+    # --------------------------------------------------------
+    # 1. INTENSITY FEATURES
+    # --------------------------------------------------------
+
+    pixels = feature_image.astype(np.float32).flatten()
+
+    features["mean_intensity"] = np.mean(pixels)
+    features["std_intensity"] = np.std(pixels)
+    features["variance_intensity"] = np.var(pixels)
+    features["median_intensity"] = np.median(pixels)
+    features["min_intensity"] = np.min(pixels)
+    features["max_intensity"] = np.max(pixels)
+
+    features["skewness_intensity"] = skew(pixels)
+    features["kurtosis_intensity"] = kurtosis(pixels)
+
+    # --------------------------------------------------------
+    # 2. GLCM TEXTURE FEATURES
+    # --------------------------------------------------------
+
+    # Reduce grayscale levels from 256 to 32
+    glcm_image = (feature_image / 8).astype(np.uint8)
+
+    glcm = graycomatrix(
+        glcm_image,
+        distances=[1],
+        angles=[0],
+        levels=32,
+        symmetric=True,
+        normed=True
+    )
+
+    features["glcm_contrast"] = graycoprops(
+        glcm, "contrast"
+    )[0, 0]
+
+    features["glcm_dissimilarity"] = graycoprops(
+        glcm, "dissimilarity"
+    )[0, 0]
+
+    features["glcm_homogeneity"] = graycoprops(
+        glcm, "homogeneity"
+    )[0, 0]
+
+    features["glcm_energy"] = graycoprops(
+        glcm, "energy"
+    )[0, 0]
+
+    features["glcm_correlation"] = graycoprops(
+        glcm, "correlation"
+    )[0, 0]
+
+    features["glcm_asm"] = graycoprops(
+        glcm, "ASM"
+    )[0, 0]
+
+    # --------------------------------------------------------
+    # 3. EDGE FEATURES
+    # --------------------------------------------------------
+
+    edges = cv2.Canny(
+        feature_image,
+        100,
+        200
+    )
+
+    edge_pixels = np.sum(edges > 0)
+    total_pixels = edges.size
+
+    features["edge_density"] = (
+        edge_pixels / total_pixels
+    )
+
+    # --------------------------------------------------------
+    # 4. STRUCTURAL / CONTOUR FEATURES
+    # --------------------------------------------------------
+
+    contours, _ = cv2.findContours(
+        feature_threshold,
+        cv2.RETR_EXTERNAL,
+        cv2.CHAIN_APPROX_SIMPLE
+    )
+
+    features["num_contours"] = len(contours)
+
+    total_area = feature_threshold.shape[0] * feature_threshold.shape[1]
+
+    if len(contours) > 0:
+
+        contour_areas = [
+            cv2.contourArea(c)
+            for c in contours
+        ]
+
+        largest_index = np.argmax(contour_areas)
+        largest_contour = contours[largest_index]
+
+        largest_area = contour_areas[largest_index]
+
+        features["foreground_area_ratio"] = (
+            np.sum(feature_threshold > 0) / total_area
+        )
+
+        features["largest_contour_area"] = largest_area
+
+        features["largest_contour_area_ratio"] = (
+            largest_area / total_area
+        )
+
+        perimeter = cv2.arcLength(
+            largest_contour,
+            True
+        )
+
+        features["largest_contour_perimeter"] = perimeter
+
+        if perimeter > 0:
+
+            circularity = (
+                4 * np.pi * largest_area
+            ) / (perimeter ** 2)
+
+        else:
+            circularity = 0
+
+        features["largest_contour_circularity"] = circularity
+
+        features["mean_contour_area"] = np.mean(
+            contour_areas
+        )
+
+    else:
+
+        features["foreground_area_ratio"] = 0
+        features["largest_contour_area"] = 0
+        features["largest_contour_area_ratio"] = 0
+        features["largest_contour_perimeter"] = 0
+        features["largest_contour_circularity"] = 0
+        features["mean_contour_area"] = 0
+
+    return features
+
+
+print("Disease feature extraction function defined successfully.")

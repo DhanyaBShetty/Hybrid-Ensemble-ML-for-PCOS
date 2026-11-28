@@ -1,0 +1,761 @@
+
+.p1-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: var(--text-primary, #172033);
+}
+
+.p1-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.p1-eyebrow {
+  margin: 0 0 8px;
+  color: #7460d8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.p1-header h1 {
+  margin: 8px 0;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.25;
+}
+
+.p1-description,
+.p1-panel > p {
+  color: var(--text-secondary, #667085);
+  line-height: 1.7;
+}
+
+.p1-status {
+  padding: 8px 14px;
+  border: 1px solid #ddd5ff;
+  border-radius: 20px;
+  background: #f0edff;
+  color: #5a43b5;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.p1-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  align-items: start;
+  gap: 24px;
+}
+
+.p1-main-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.p1-workflow {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  padding: 22px 18px;
+  border: 1px solid #e2dcff;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fbfaff 0%, #ffffff 100%);
+  box-shadow: 0 8px 28px rgba(76, 55, 145, 0.08);
+}
+
+.p1-workflow-heading h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.p1-workflow-heading > p:not(.p1-eyebrow) {
+  margin: 0;
+  color: #77718c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.p1-progress-track {
+  height: 6px;
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #eae6f7;
+}
+
+.p1-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #5d4bd8);
+  transition: width 250ms ease;
+}
+
+.p1-workflow-list {
+  margin-top: 24px;
+}
+
+.p1-workflow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 27px;
+}
+
+.p1-workflow-step:last-child {
+  padding-bottom: 0;
+}
+
+.p1-workflow-step:not(:last-child)::after {
+  position: absolute;
+  top: 36px;
+  bottom: 4px;
+  left: 16px;
+  width: 2px;
+  background: #ded8f5;
+  content: "";
+}
+
+.p1-workflow-step:not(:last-child)::before {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 11px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid #a99ae7;
+  border-right: 6px solid transparent;
+  border-left: 6px solid transparent;
+  content: "";
+}
+
+.p1-workflow-marker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9d2ef;
+  border-radius: 50%;
+  background: #f0edfa;
+  color: #7968ad;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.p1-workflow-copy {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.p1-workflow-copy h3 {
+  margin: 0 0 6px;
+  color: #373047;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.p1-workflow-copy p {
+  margin: 0 0 8px;
+  color: #77718c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.p1-workflow-state {
+  display: inline-block;
+  color: #8a839d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.p1-workflow-step.is-current .p1-workflow-marker {
+  border-color: #8970ed;
+  background: #eee9ff;
+  color: #5e45c7;
+  box-shadow: 0 0 0 4px rgba(137, 112, 237, 0.12);
+}
+
+.p1-workflow-step.is-current .p1-workflow-copy h3 {
+  color: #5e45c7;
+}
+
+.p1-workflow-step.is-complete .p1-workflow-marker {
+  border-color: #6d55d9;
+  background: #6d55d9;
+  color: #ffffff;
+}
+
+.p1-workflow-step.is-complete .p1-workflow-state {
+  color: #5f4bc3;
+}
+
+.p1-workflow-step.is-complete:not(:last-child)::after {
+  background: #8874e6;
+}
+
+.p1-workflow-step.is-complete:not(:last-child)::before {
+  border-top-color: #8874e6;
+}
+
+.p1-workflow-note {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ebe6fa;
+  color: #77718c;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.p1-panel {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--border-color, #e3e8f0);
+  border-radius: 16px;
+  background: var(--card-background, #ffffff);
+  box-shadow: 0 4px 18px rgba(25, 40, 75, 0.04);
+}
+
+.p1-panel h2 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.p1-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 16px;
+  margin-top: 18px;
+  border: 2px dashed #b9b0e7;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  background: #faf9ff;
+}
+
+.p1-upload-icon {
+  font-size: 32px;
+  color: #7158d5;
+}
+
+.p1-upload input {
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.p1-preview {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.p1-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.p1-preview p {
+  overflow-wrap: anywhere;
+}
+
+.p1-button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: #6952cf;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.p1-button:hover:not(:disabled) {
+  background: #5740b8;
+  transform: translateY(-1px);
+}
+
+.p1-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.p1-error {
+  padding: 12px;
+  border-radius: 8px;
+  color: #a52222;
+  background: #fff0f0;
+}
+
+.p1-result-grid,
+.p1-model-grid,
+.p1-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.p1-result-card,
+.p1-model-card,
+.p1-stage-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border-color, #e3e8f0);
+  border-radius: 12px;
+  background: var(--card-background, #ffffff);
+}
+
+.p1-result-card span,
+.p1-model-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text-secondary, #667085);
+  font-size: 13px;
+}
+
+.p1-result-card strong,
+.p1-model-card strong {
+  overflow-wrap: anywhere;
+  font-size: 17px;
+}
+
+.p1-stage-card h3 {
+  font-size: 15px;
+}
+
+.p1-stage-card img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.p1-table-wrap {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.p1-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.p1-table th,
+.p1-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-color, #e3e8f0);
+}
+
+.p1-table th {
+  background: var(--table-header, #f4f6fb);
+}
+
+.p1-note {
+  margin-top: 18px;
+  color: var(--text-secondary, #667085);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1050px) {
+  .p1-workspace {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 16px;
+  }
+
+  .p1-workflow {
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 800px) {
+  .p1-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p1-workflow {
+    position: static;
+    order: 2;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .p1-main-content {
+    order: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .p1-panel {
+    padding: 16px;
+  }
+
+  .p1-result-grid,
+  .p1-model-grid,
+  .p1-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .p1-header h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* =========================================
+   ULTRASOUND IMAGE ANALYSIS — WIDER LAYOUT
+========================================= */
+
+.pipeline1-page,
+.pipeline-page,
+.pipeline-analysis-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+}
+
+/* Allow workflow and analysis sections to expand */
+.pipeline1-page .pipeline-layout,
+.pipeline-page .pipeline-layout,
+.pipeline-analysis-page .pipeline-layout {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Prevent cards and result panels from forcing a narrow layout */
+.pipeline1-page section,
+.pipeline-page section,
+.pipeline-analysis-page section,
+.pipeline1-page .card,
+.pipeline-page .card,
+.pipeline-analysis-page .card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Keep images and visualizations inside their containers */
+.pipeline1-page img,
+.pipeline-page img,
+.pipeline-analysis-page img,
+.pipeline1-page canvas,
+.pipeline-page canvas,
+.pipeline-analysis-page canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive spacing */
+@media (max-width: 900px) {
+  .pipeline1-page,
+  .pipeline-page,
+  .pipeline-analysis-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pipeline1-page,
+  .pipeline-page,
+  .pipeline-analysis-page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+/* =========================================
+   ULTRASOUND ANALYSIS — WIDER LAYOUT
+========================================= */
+
+.ultrasound-analysis,
+.ultrasound-analysis-page,
+.ultrasound-analysis-container {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Expand the main content and analysis sections */
+.ultrasound-analysis .analysis-content,
+.ultrasound-analysis-page .analysis-content,
+.ultrasound-analysis-container .analysis-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Prevent cards and panels from being unnecessarily narrow */
+.ultrasound-analysis .card,
+.ultrasound-analysis-page .card,
+.ultrasound-analysis-container .card,
+.ultrasound-analysis section,
+.ultrasound-analysis-page section,
+.ultrasound-analysis-container section {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Keep images and charts responsive */
+.ultrasound-analysis img,
+.ultrasound-analysis-page img,
+.ultrasound-analysis-container img,
+.ultrasound-analysis canvas,
+.ultrasound-analysis-page canvas,
+.ultrasound-analysis-container canvas {
+  max-width: 100%;
+}
+
+/* Responsive padding for smaller screens */
+@media (max-width: 900px) {
+  .ultrasound-analysis,
+  .ultrasound-analysis-page,
+  .ultrasound-analysis-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ultrasound-analysis,
+  .ultrasound-analysis-page,
+  .ultrasound-analysis-container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+/* =====================================
+   PIPELINE 1 — WIDER PAGE LAYOUT
+===================================== */
+
+.p1-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Header spans the available width */
+.p1-header {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+/* Allow direct child sections to expand */
+.p1-page > * {
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .p1-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+/* =========================================
+   PIPELINE 1 — INCREASED TYPOGRAPHY
+========================================= */
+
+/* Main page heading */
+.p1-header h1 {
+  font-size: clamp(32px, 3.5vw, 42px) !important;
+  line-height: 1.3;
+}
+
+.p1-eyebrow {
+  font-size: 15px !important;
+  letter-spacing: 1.8px;
+}
+
+/* Main descriptions */
+.p1-description,
+.p1-panel > p {
+  font-size: 17px !important;
+  line-height: 1.8;
+}
+
+/* Status badge */
+.p1-status {
+  font-size: 15px !important;
+  padding: 10px 17px;
+}
+
+/* Section headings */
+.p1-panel h2 {
+  font-size: 26px !important;
+  line-height: 1.4;
+}
+
+.p1-workflow-heading h2 {
+  font-size: 24px !important;
+}
+
+/* Workflow descriptions */
+.p1-workflow-heading > p:not(.p1-eyebrow) {
+  font-size: 15px !important;
+  line-height: 1.7;
+}
+
+.p1-workflow-copy h3 {
+  font-size: 17px !important;
+  line-height: 1.5;
+}
+
+.p1-workflow-copy p {
+  font-size: 14px !important;
+  line-height: 1.7;
+}
+
+.p1-workflow-state {
+  font-size: 13px !important;
+}
+
+.p1-workflow-marker {
+  font-size: 15px !important;
+}
+
+.p1-workflow-note {
+  font-size: 13px !important;
+  line-height: 1.7;
+}
+
+/* Upload section */
+.p1-upload {
+  font-size: 17px !important;
+  line-height: 1.6;
+}
+
+.p1-upload-icon {
+  font-size: 40px !important;
+}
+
+.p1-upload input {
+  font-size: 15px !important;
+}
+
+/* Preview */
+.p1-preview p {
+  font-size: 16px !important;
+}
+
+/* Buttons */
+.p1-button {
+  font-size: 17px !important;
+  padding: 14px 26px;
+}
+
+/* Error messages */
+.p1-error {
+  font-size: 16px !important;
+  line-height: 1.6;
+}
+
+/* Result and model cards */
+.p1-result-card span,
+.p1-model-card span {
+  font-size: 15px !important;
+  line-height: 1.5;
+}
+
+.p1-result-card strong,
+.p1-model-card strong {
+  font-size: 21px !important;
+  line-height: 1.5;
+}
+
+/* Image preprocessing stage cards */
+.p1-stage-card h3 {
+  font-size: 19px !important;
+  line-height: 1.5;
+}
+
+.p1-stage-card p {
+  font-size: 16px !important;
+  line-height: 1.7;
+}
+
+/* Tables */
+.p1-table th {
+  font-size: 16px !important;
+  font-weight: 800;
+}
+
+.p1-table td {
+  font-size: 16px !important;
+  line-height: 1.6;
+}
+
+.p1-table th,
+.p1-table td {
+  padding: 15px 14px;
+}
+
+/* Notes */
+.p1-note {
+  font-size: 16px !important;
+  line-height: 1.8;
+}
+
+/* General text inside Pipeline 1 panels */
+.p1-panel {
+  font-size: 16px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .p1-header h1 {
+    font-size: 30px !important;
+  }
+
+  .p1-panel h2 {
+    font-size: 23px !important;
+  }
+
+  .p1-description,
+  .p1-panel > p,
+  .p1-note {
+    font-size: 15px !important;
+  }
+
+  .p1-workflow-copy h3 {
+    font-size: 16px !important;
+  }
+
+  .p1-workflow-copy p {
+    font-size: 13px !important;
+  }
+
+  .p1-table th,
+  .p1-table td {
+    font-size: 14px !important;
+  }
+}

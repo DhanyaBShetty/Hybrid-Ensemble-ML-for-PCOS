@@ -1,0 +1,864 @@
+/* Additive styles for the Model Performance charts. Existing App.css remains unchanged. */
+.model-chart-panel { margin: 24px 0; min-width: 0; }
+.model-bar-chart { display: flex; flex-direction: column; gap: 11px; padding: 8px 0 2px; }
+.model-bar-row { display: grid; grid-template-columns: minmax(105px, 155px) minmax(80px, 1fr) 62px; align-items: center; gap: 12px; min-width: 0; }
+.model-bar-label { color: var(--text-secondary, #68647b); font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+.model-bar-track, .grouped-bar-track { height: 12px; overflow: hidden; border-radius: 999px; background: #f0edf8; }
+.model-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b6a9ed, #8170cf); transition: width .35s ease; }
+.model-bar-highlight .model-bar-label, .model-bar-highlight .model-bar-value { color: #5c4aa8; font-weight: 750; }
+.model-bar-highlight .model-bar-fill { background: linear-gradient(90deg, #8c78dc, #5d4ab0); }
+.model-bar-value { color: var(--text-primary, #37324d); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; }
+.chart-footnote { margin: 16px 0 0; color: var(--text-secondary, #777187); font-size: 12px; line-height: 1.5; }
+.metric-chart-legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 16px; }
+.metric-chart-legend span { display: inline-flex; align-items: center; gap: 7px; color: var(--text-secondary, #68647b); font-size: 12px; }
+.metric-chart-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; }
+.grouped-bars { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.grouped-bar-track { height: 5px; }
+.grouped-bar-fill { height: 100%; border-radius: 999px; }
+.auc-bar-fill { background: linear-gradient(90deg, #b4a6e9, #7a68c8); }
+@media (max-width: 680px) {
+  .model-bar-row { grid-template-columns: minmax(88px, 112px) minmax(50px, 1fr) 54px; gap: 8px; }
+  .model-bar-label, .model-bar-value { font-size: 11px; }
+  .model-bar-chart { gap: 12px; }
+}
+
+/* =========================================
+   AETHER RESEARCH — MODEL PERFORMANCE POLISH
+   Add below the existing ModelPerformanceCharts.css
+   ========================================= */
+
+.model-chart-panel,
+.confusion-panel,
+.class-results-panel,
+.interpretation-panel {
+  border: 1px solid #e9e4f5;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(57, 43, 99, 0.045);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.model-chart-panel:hover,
+.confusion-panel:hover,
+.class-results-panel:hover,
+.interpretation-panel:hover {
+  border-color: #dcd2f4;
+  box-shadow: 0 9px 28px rgba(57, 43, 99, 0.075);
+}
+
+.model-chart-panel {
+  padding: 24px;
+  margin: 22px 0;
+}
+
+.model-chart-panel .panel-heading,
+.confusion-panel .panel-heading,
+.class-results-panel .panel-heading {
+  margin-bottom: 22px;
+  gap: 14px;
+}
+
+.model-chart-panel .panel-heading h2,
+.confusion-panel .panel-heading h2,
+.class-results-panel .panel-heading h2 {
+  color: #302947;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+
+.model-chart-panel .panel-heading p,
+.confusion-panel .panel-heading p,
+.class-results-panel .panel-heading p {
+  margin-top: 5px;
+  color: #817a96;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.model-chart-panel .panel-badge,
+.confusion-panel .panel-badge {
+  flex-shrink: 0;
+  border: 1px solid #e5ddfa;
+  border-radius: 999px;
+  background: #f7f4ff;
+  color: #7056c4;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Model comparison bars */
+.model-bar-chart {
+  gap: 14px;
+}
+
+.model-bar-row {
+  grid-template-columns: minmax(112px, 165px) minmax(70px, 1fr) 66px;
+  gap: 14px;
+}
+
+.model-bar-label {
+  font-size: 12px;
+  color: #625b78;
+}
+
+.model-bar-track {
+  height: 10px;
+  background: #f0edf7;
+}
+
+.model-bar-fill {
+  background: linear-gradient(90deg, #b9adeb, #8270cf);
+}
+
+.model-bar-value {
+  font-size: 12px;
+  color: #39324f;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-bar-highlight {
+  padding: 9px 10px;
+  margin: -3px -10px;
+  border-radius: 10px;
+  background: #f8f5ff;
+}
+
+.model-bar-highlight .model-bar-label,
+.model-bar-highlight .model-bar-value {
+  color: #5943a3;
+}
+
+.model-bar-highlight .model-bar-fill {
+  background: linear-gradient(90deg, #9d89e8, #634cb4);
+}
+
+.chart-footnote {
+  border-top: 1px solid #f0edf6;
+  padding-top: 13px;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Grouped precision, recall and F1 chart */
+.metric-chart-legend {
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.metric-chart-legend span {
+  font-size: 12px;
+}
+
+.metric-chart-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.grouped-bars {
+  gap: 5px;
+}
+
+.grouped-bar-track {
+  height: 6px;
+  background: #f0edf7;
+}
+
+/* Confusion matrix */
+.confusion-panel {
+  padding: 24px;
+}
+
+.matrix-wrap {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.matrix-axis-label {
+  margin: 0 0 12px;
+  text-align: center;
+  color: #706984;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.matrix-column-labels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-left: 92px;
+  margin-bottom: 9px;
+  text-align: center;
+  color: #706984;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.matrix-content {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.matrix-row-labels,
+.matrix-cells {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(88px, auto));
+  gap: 8px;
+}
+
+.matrix-row-labels span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  color: #706984;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.matrix-cells {
+  min-width: 0;
+}
+
+.matrix-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.matrix-cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 5px;
+  border: 1px solid rgba(112, 91, 174, 0.08);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.matrix-cell strong {
+  font-size: 25px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.matrix-cell small {
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.matrix-correct {
+  background: #eee9fb;
+  color: #59469d;
+}
+
+.matrix-error {
+  background: #fbf0f3;
+  color: #a45e77;
+}
+
+.matrix-footnote {
+  margin-top: 18px;
+  color: #817a96;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.matrix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #f0edf6;
+}
+
+.matrix-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #756e89;
+  font-size: 11px;
+}
+
+.legend-dot {
+  flex-shrink: 0;
+}
+
+/* Actual class totals and correct-classification bars */
+.class-results-panel {
+  padding: 24px;
+}
+
+.class-result-row {
+  padding: 17px 0;
+}
+
+.class-result-row + .class-result-row {
+  border-top: 1px solid #f0edf6;
+}
+
+.class-result-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.class-result-heading strong {
+  color: #38314f;
+  font-size: 13px;
+}
+
+.class-result-heading > span:last-child {
+  margin-left: auto;
+  color: #837b98;
+  font-size: 11px;
+}
+
+.count-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f0edf7;
+}
+
+.count-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.pcos-fill {
+  background: linear-gradient(90deg, #9d89e8, #6c56bd);
+}
+
+.nonpcos-fill {
+  background: linear-gradient(90deg, #b9afe7, #8c7bc8);
+}
+
+.class-result-row > p {
+  margin: 10px 0 0;
+  color: #7e768f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.class-result-row > p strong {
+  color: #42365f;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interpretation section */
+.interpretation-panel {
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.interpretation-grid {
+  gap: 0;
+}
+
+.interpretation-grid article {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 17px 0;
+  border-bottom: 1px solid #f0edf6;
+}
+
+.interpretation-grid article:last-child {
+  border-bottom: 0;
+}
+
+.interpretation-number {
+  display: grid;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 10px;
+  background: #f2edff;
+  color: #7358c5;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.interpretation-grid h3 {
+  margin: 0 0 5px;
+  color: #38314f;
+  font-size: 13px;
+}
+
+.interpretation-grid p {
+  margin: 0;
+  color: #7c758f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Responsive layout */
+@media (max-width: 760px) {
+  .model-chart-panel,
+  .confusion-panel,
+  .class-results-panel,
+  .interpretation-panel {
+    padding: 17px;
+  }
+
+  .model-bar-row {
+    grid-template-columns: minmax(85px, 112px) minmax(45px, 1fr) 55px;
+    gap: 8px;
+  }
+
+  .model-bar-label,
+  .model-bar-value {
+    font-size: 11px;
+  }
+
+  .matrix-content {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .matrix-column-labels {
+    margin-left: 75px;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .matrix-row-labels {
+    font-size: 10px;
+  }
+
+  .matrix-row,
+  .matrix-cells {
+    gap: 5px;
+  }
+
+  .matrix-cell strong {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .model-chart-panel,
+  .confusion-panel,
+  .class-results-panel,
+  .interpretation-panel,
+  .model-bar-fill {
+    transition: none;
+  }
+}
+
+/* FIX: Model Performance page width and metric cards */
+
+.model-performance-page {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+.model-performance-page * {
+  box-sizing: border-box;
+}
+
+.model-performance-page .pipeline-comparison,
+.model-performance-page .pipeline-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.model-performance-page .pipeline-card,
+.model-performance-page .metric-card {
+  min-width: 0;
+  width: 100%;
+}
+
+.model-performance-page .metrics-grid,
+.model-performance-page .metric-grid,
+.model-performance-page .overview-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.model-performance-page .metric-card h3,
+.model-performance-page .metric-card strong,
+.model-performance-page .metric-card .metric-value {
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  font-size: clamp(20px, 2vw, 30px);
+  line-height: 1.25;
+}
+
+.model-performance-page .model-chart-panel,
+.model-performance-page .confusion-panel,
+.model-performance-page .class-results-panel,
+.model-performance-page .interpretation-panel {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .model-performance-page .pipeline-comparison,
+  .model-performance-page .pipeline-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .model-performance-page .metrics-grid,
+  .model-performance-page .metric-grid,
+  .model-performance-page .overview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .model-performance-page {
+    padding: 16px;
+  }
+
+  .model-performance-page .metrics-grid,
+  .model-performance-page .metric-grid,
+  .model-performance-page .overview-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   MODEL PERFORMANCE — EXTRA LARGE TYPOGRAPHY
+   ========================================= */
+
+/* Chart panels */
+.model-chart-panel,
+.confusion-panel,
+.class-results-panel,
+.interpretation-panel {
+  padding: 32px !important;
+  margin-top: 28px !important;
+  margin-bottom: 28px !important;
+}
+
+/* Panel headings */
+.model-chart-panel .panel-heading h2,
+.confusion-panel .panel-heading h2,
+.class-results-panel .panel-heading h2 {
+  font-size: 28px !important;
+  line-height: 1.5 !important;
+}
+
+.model-chart-panel .panel-heading p,
+.confusion-panel .panel-heading p,
+.class-results-panel .panel-heading p {
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+}
+
+.model-chart-panel .panel-badge,
+.confusion-panel .panel-badge {
+  font-size: 16px !important;
+  padding: 10px 15px !important;
+}
+
+/* Model comparison bars */
+.model-bar-chart {
+  gap: 20px !important;
+}
+
+.model-bar-row {
+  grid-template-columns: minmax(140px, 190px) minmax(80px, 1fr) 85px !important;
+  gap: 17px !important;
+}
+
+.model-bar-label {
+  font-size: 17px !important;
+  line-height: 1.5 !important;
+}
+
+.model-bar-track {
+  height: 17px !important;
+}
+
+.model-bar-value {
+  font-size: 17px !important;
+}
+
+.model-bar-highlight {
+  padding: 13px !important;
+  margin: -4px -13px !important;
+}
+
+/* Chart descriptions and legends */
+.chart-footnote {
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+  padding-top: 18px !important;
+}
+
+.metric-chart-legend {
+  gap: 23px !important;
+  margin-bottom: 25px !important;
+}
+
+.metric-chart-legend span {
+  font-size: 17px !important;
+}
+
+.metric-chart-legend i {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+.grouped-bars {
+  gap: 9px !important;
+}
+
+.grouped-bar-track {
+  height: 10px !important;
+}
+
+/* Confusion matrix */
+.matrix-axis-label {
+  font-size: 17px !important;
+  margin-bottom: 17px !important;
+}
+
+.matrix-column-labels {
+  font-size: 16px !important;
+  margin-bottom: 13px !important;
+}
+
+.matrix-content {
+  grid-template-columns: 105px minmax(0, 1fr) !important;
+  gap: 12px !important;
+}
+
+.matrix-row-labels,
+.matrix-cells {
+  grid-template-rows: repeat(2, minmax(120px, auto)) !important;
+  gap: 12px !important;
+}
+
+.matrix-row-labels span {
+  font-size: 16px !important;
+}
+
+.matrix-row {
+  gap: 12px !important;
+}
+
+.matrix-cell {
+  gap: 12px !important;
+  padding: 18px 8px !important;
+}
+
+.matrix-cell strong {
+  font-size: 36px !important;
+}
+
+.matrix-cell small {
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+.matrix-footnote {
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+}
+
+.matrix-legend {
+  gap: 20px !important;
+}
+
+.matrix-legend span {
+  font-size: 16px !important;
+}
+
+/* Class results */
+.class-result-row {
+  padding: 23px 0 !important;
+}
+
+.class-result-heading {
+  gap: 13px !important;
+  margin-bottom: 16px !important;
+}
+
+.class-result-heading strong {
+  font-size: 19px !important;
+}
+
+.class-result-heading > span:last-child {
+  font-size: 16px !important;
+}
+
+.count-track {
+  height: 14px !important;
+}
+
+.class-result-row > p {
+  font-size: 17px !important;
+  line-height: 1.9 !important;
+}
+
+/* Interpretation section */
+.interpretation-grid article {
+  gap: 17px !important;
+  padding: 23px 0 !important;
+}
+
+.interpretation-number {
+  width: 43px !important;
+  height: 43px !important;
+  font-size: 16px !important;
+}
+
+.interpretation-grid h3 {
+  font-size: 20px !important;
+  line-height: 1.6 !important;
+}
+
+.interpretation-grid p {
+  font-size: 17px !important;
+  line-height: 1.9 !important;
+}
+
+/* Model performance page summary cards */
+.model-performance-page {
+  padding: 36px !important;
+}
+
+.model-performance-page .metric-card {
+  padding: 25px !important;
+}
+
+.model-performance-page .metric-card h3 {
+  font-size: 20px !important;
+  line-height: 1.5 !important;
+}
+
+.model-performance-page .metric-card strong,
+.model-performance-page .metric-card .metric-value {
+  font-size: clamp(30px, 2.6vw, 40px) !important;
+  line-height: 1.3 !important;
+}
+
+/* Pipeline comparison cards */
+.model-performance-page .pipeline-card {
+  padding: 28px !important;
+}
+
+.model-performance-page .pipeline-card h2,
+.model-performance-page .pipeline-card h3 {
+  font-size: 25px !important;
+  line-height: 1.5 !important;
+}
+
+.model-performance-page .pipeline-card p {
+  font-size: 18px !important;
+  line-height: 1.9 !important;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .model-chart-panel .panel-heading h2,
+  .confusion-panel .panel-heading h2,
+  .class-results-panel .panel-heading h2 {
+    font-size: 25px !important;
+  }
+
+  .matrix-cell strong {
+    font-size: 30px !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .model-chart-panel,
+  .confusion-panel,
+  .class-results-panel,
+  .interpretation-panel {
+    padding: 19px !important;
+  }
+
+  .model-bar-row {
+    grid-template-columns: minmax(90px, 120px) minmax(45px, 1fr) 60px !important;
+    gap: 9px !important;
+  }
+
+  .model-bar-label,
+  .model-bar-value {
+    font-size: 14px !important;
+  }
+
+  .model-chart-panel .panel-heading h2,
+  .confusion-panel .panel-heading h2,
+  .class-results-panel .panel-heading h2 {
+    font-size: 23px !important;
+  }
+
+  .model-chart-panel .panel-heading p,
+  .confusion-panel .panel-heading p,
+  .class-results-panel .panel-heading p {
+    font-size: 15px !important;
+  }
+
+  .matrix-content {
+    grid-template-columns: 75px minmax(0, 1fr) !important;
+  }
+
+  .matrix-row-labels,
+  .matrix-cells {
+    grid-template-rows: repeat(2, minmax(90px, auto)) !important;
+  }
+
+  .matrix-cell strong {
+    font-size: 25px !important;
+  }
+
+  .matrix-cell small {
+    font-size: 12px !important;
+  }
+
+  .matrix-column-labels,
+  .matrix-row-labels span {
+    font-size: 12px !important;
+  }
+
+  .class-result-heading strong {
+    font-size: 16px !important;
+  }
+
+  .class-result-row > p,
+  .interpretation-grid p {
+    font-size: 15px !important;
+  }
+
+  .interpretation-grid h3 {
+    font-size: 18px !important;
+  }
+
+  .model-performance-page {
+    padding: 17px !important;
+  }
+
+  .model-performance-page .metric-card .metric-value,
+  .model-performance-page .metric-card strong {
+    font-size: 30px !important;
+  }
+}
+
