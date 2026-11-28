@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./Pipeline1.css";
 
-const API_URL = "http://127.0.0.1:5000/api/pipeline1/predict-image";
+const API_URL = "https://hybrid-ensemble-ml-for-pcos-1.onrender.com/api/pipeline1/predict-image";
 
 const WORKFLOW_STEPS = [
   {
